@@ -1,6 +1,8 @@
 module github.com/shatteredsilicon/mysqld_exporter
 
-go 1.27.4
+go 1.27.3
+
+godebug multipathtcp=0
 
 require (
 	github.com/DATA-DOG/go-sqlmock v1.5.2
