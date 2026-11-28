@@ -748,8 +748,8 @@ type tlsConfig struct {
 }
 
 type mysqlD struct {
-	Address  string `ini:"address"`
-	Username string `ini:"username"`
+	Address  *string `ini:"address"`
+	Username string  `ini:"username"`
 }
 
 func configVisit(visitFn func(string, string, reflect.Value)) {
@@ -785,7 +785,7 @@ func configVisit(visitFn func(string, string, reflect.Value)) {
 					})
 				}
 				continue
-			} else if fieldValue.Kind() == reflect.Ptr && fieldValue.Type().Elem().Kind() == reflect.String && fieldValue.IsNil() {
+			} else if fieldValue.Kind() == reflect.Ptr && fieldValue.IsNil() {
 				continue
 			}
 

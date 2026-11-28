@@ -8,11 +8,11 @@ import (
 	"os"
 	"testing"
 
+	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/prometheus/client_golang/prometheus"
 	dto "github.com/prometheus/client_model/go"
 	"github.com/prometheus/common/promslog"
 	"github.com/smartystreets/goconvey/convey"
-	"gopkg.in/DATA-DOG/go-sqlmock.v1"
 )
 
 const customQueryCounter = `
@@ -67,7 +67,7 @@ func TestScrapeCustomQueriesCounter(t *testing.T) {
 			{labels: labelMap{"fruit": "pear"}, value: 42, metricType: dto.MetricType_COUNTER},
 			{labels: labelMap{"fruit": "plumb"}, value: 80, metricType: dto.MetricType_COUNTER},
 		}
-		convey.Convey("Metrics should be resemble", t, func(c convey.C) {
+		convey.Convey("Metrics should be resemble", func(c convey.C) {
 			for _, expect := range counterExpected {
 				got := readMetric(<-ch)
 				c.So(got, convey.ShouldResemble, expect)
@@ -133,7 +133,7 @@ func TestScrapeCustomQueriesDuration(t *testing.T) {
 			{labels: labelMap{"fruit": "pear"}, value: 2792000000, metricType: dto.MetricType_GAUGE},
 			{labels: labelMap{"fruit": "plumb"}, value: 2892000000, metricType: dto.MetricType_GAUGE},
 		}
-		convey.Convey("Metrics should be resemble", t, func(c convey.C) {
+		convey.Convey("Metrics should be resemble", func(c convey.C) {
 			for _, expect := range counterExpected {
 				got := readMetric(<-ch)
 				c.So(got, convey.ShouldResemble, expect)
@@ -183,7 +183,7 @@ func TestScrapeCustomQueriesDbError(t *testing.T) {
 		ch := make(chan prometheus.Metric)
 
 		expectedErr := "experiment_garden:error running query on database: experiment_garden, ERROR 1049 (42000): Unknown database 'non_existed_experiment'"
-		convey.Convey("Should raise error ", t, func(c convey.C) {
+		convey.Convey("Should raise error ", func(c convey.C) {
 			err = (ScrapeCustomQuery{}).Scrape(context.Background(), &instance{db: db}, ch, promslog.NewNopLogger())
 			c.So(err, convey.ShouldBeError, expectedErr)
 		})
@@ -214,7 +214,7 @@ func TestScrapeCustomQueriesIncorrectYaml(t *testing.T) {
 
 		ch := make(chan prometheus.Metric)
 
-		convey.Convey("Should raise error ", t, func(c convey.C) {
+		convey.Convey("Should raise error ", func(c convey.C) {
 			err = (ScrapeCustomQuery{}).Scrape(context.Background(), &instance{db: db}, ch, promslog.NewNopLogger())
 			c.So(err, convey.ShouldBeError, "failed to add custom queries:incorrect yaml format for bar")
 		})

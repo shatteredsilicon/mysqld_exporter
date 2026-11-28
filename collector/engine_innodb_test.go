@@ -72,7 +72,7 @@ I/O thread 6 state: waiting for completed aio requests (write thread)
 I/O thread 7 state: waiting for completed aio requests (write thread)
 I/O thread 8 state: waiting for completed aio requests (write thread)
 I/O thread 9 state: waiting for completed aio requests (write thread)
-Pending normal aio reads: [0, 0, 0, 0] , aio writes: [0, 0, 0, 0] ,
+Pending normal aio reads: [0, 1, 0, 2] , aio writes: [2, 1, 0, 2] ,
  ibuf aio reads:, log i/o's:, sync i/o's:
 Pending flushes (fsync) log: 0; buffer pool: 0
 512 OS file reads, 57 OS file writes, 8 OS fsyncs
@@ -105,7 +105,7 @@ Max checkpoint age    80826164
 Checkpoint age target 78300347
 Modified age          0
 Checkpoint age        9
-0 pending log flushes, 0 pending chkp writes
+2 pending log flushes, 1 pending chkp writes
 10 log i/o's done, 0.00 log i/o's/second
 ----------------------
 BUFFER POOL AND MEMORY
@@ -162,9 +162,14 @@ END OF INNODB MONITOR OUTPUT
 	}()
 
 	metricsExpected := []MetricResult{
+		{labels: labelMap{}, value: 67843, metricType: dto.MetricType_COUNTER},
+		{labels: labelMap{}, value: 2, metricType: dto.MetricType_GAUGE},
+		{labels: labelMap{}, value: 1, metricType: dto.MetricType_GAUGE},
 		{labels: labelMap{}, value: 661, metricType: dto.MetricType_GAUGE},
 		{labels: labelMap{}, value: 10, metricType: dto.MetricType_GAUGE},
 		{labels: labelMap{}, value: 15, metricType: dto.MetricType_GAUGE},
+		{labels: labelMap{}, value: 3, metricType: dto.MetricType_GAUGE},
+		{labels: labelMap{}, value: 5, metricType: dto.MetricType_GAUGE},
 	}
 	convey.Convey("Metrics comparison", t, func(c convey.C) {
 		for _, expect := range metricsExpected {

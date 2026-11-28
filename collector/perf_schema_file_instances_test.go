@@ -15,11 +15,11 @@ package collector
 
 import (
 	"context"
-	"flag"
 	"fmt"
 	"testing"
 
 	"github.com/DATA-DOG/go-sqlmock"
+	"github.com/alecthomas/kingpin/v2"
 	"github.com/prometheus/client_golang/prometheus"
 	dto "github.com/prometheus/client_model/go"
 	"github.com/prometheus/common/promslog"
@@ -27,7 +27,7 @@ import (
 )
 
 func TestScrapePerfFileInstances(t *testing.T) {
-	err := flag.Set("collect.perf_schema.file_instances.filter", "")
+	err := kingpin.CommandLine.GetFlag("collect.perf_schema.file_instances.filter").Model().Value.Set("")
 	if err != nil {
 		t.Fatal(err)
 	}
