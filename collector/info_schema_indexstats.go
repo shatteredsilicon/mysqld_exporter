@@ -50,7 +50,7 @@ func (ScrapeIndexStat) Scrape(ctx context.Context, instance *instance, ch chan<-
 	var varName, varVal string
 	err := instance.db.QueryRowContext(ctx, userstatCheckQuery).Scan(&varName, &varVal)
 	if err != nil {
-		logger.Debug("Detailed index stats are not available:", err)
+		logger.Debug("Detailed index stats are not available", "error", err)
 		return nil
 	}
 	if varVal == "OFF" {
