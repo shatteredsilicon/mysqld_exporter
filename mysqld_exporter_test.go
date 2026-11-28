@@ -38,6 +38,7 @@ import (
 type bin struct {
 	path string
 	port int
+	args []string
 }
 
 // TestBin builds, runs and tests binary.
@@ -55,6 +56,15 @@ func TestBin(t *testing.T) {
 			t.Fatal(err)
 		}
 	}()
+
+	confFile, err := os.CreateTemp(binDir, "mysqld_exporter-*.conf")
+	if err != nil {
+		t.Fatal(err)
+	}
+	webConfFile, err := os.CreateTemp(binDir, "mysqld_exporter-*.yml")
+	if err != nil {
+		t.Fatal(err)
+	}
 
 	importpath := "github.com/prometheus/common"
 	path := binDir + "/" + binName
@@ -95,6 +105,12 @@ func TestBin(t *testing.T) {
 			data := bin{
 				path: path,
 				port: portStart,
+				args: []string{
+					"--web.listen-address", fmt.Sprintf(":%d", portStart),
+					"--config.my-cnf=test_exporter.cnf",
+					"--config", confFile.Name(),
+					"--web.config.file", webConfFile.Name(),
+				},
 			}
 			t.Run(fName, func(t *testing.T) {
 				t.Parallel()
@@ -139,8 +155,7 @@ func testLanding(t *testing.T, data bin) {
 	cmd := exec.CommandContext(
 		ctx,
 		data.path,
-		"--web.listen-address", fmt.Sprintf(":%d", data.port),
-		"--config.my-cnf=test_exporter.cnf",
+		data.args...,
 	)
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
@@ -229,8 +244,7 @@ func testProbe(t *testing.T, data bin) {
 	cmd := exec.CommandContext(
 		ctx,
 		data.path,
-		"--web.listen-address", fmt.Sprintf(":%d", data.port),
-		"--config.my-cnf=test_exporter.cnf",
+		data.args...,
 	)
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
