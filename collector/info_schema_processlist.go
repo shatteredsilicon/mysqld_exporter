@@ -247,7 +247,7 @@ func checkPLMemoryUsedColumn(ctx context.Context, db *sql.DB, logger *slog.Logge
 
 	plColumnsRows, err := db.QueryContext(ctx, infoSchemaProcesslistColumnsQuery)
 	if err != nil {
-		logger.Error("Failed to get column names of information_schema.processlist: ", err)
+		logger.Error("Failed to get column names of information_schema.processlist", "error", err)
 		return
 	}
 	defer plColumnsRows.Close()
@@ -257,7 +257,7 @@ func checkPLMemoryUsedColumn(ctx context.Context, db *sql.DB, logger *slog.Logge
 	for plColumnsRows.Next() {
 		err = plColumnsRows.Scan(&columnName)
 		if err != nil {
-			logger.Error("Failed to get column names of information_schema.processlist: ", err)
+			logger.Error("Failed to get column names of information_schema.processlist", "error", err)
 			return
 		}
 
