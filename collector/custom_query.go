@@ -287,7 +287,7 @@ func makeDescMap(metricMaps map[string]map[string]ColumnMapping, exporterMap map
 
 						d, err := time.ParseDuration(durationString)
 						if err != nil {
-							logger.Error("Failed converting result to metric:", columnName, in, err)
+							logger.Error("Failed converting result to metric", "column", columnName, "input", in, "error", err)
 							return math.NaN(), false
 						}
 						return float64(d / time.Millisecond), true
@@ -336,14 +336,14 @@ func dbToFloat64(t interface{}, logger *slog.Logger) (float64, bool) {
 		strV := string(v)
 		result, err := strconv.ParseFloat(strV, 64)
 		if err != nil {
-			logger.Warn("Could not parse []byte:", err)
+			logger.Warn("Could not parse []byte", "error", err)
 			return math.NaN(), false
 		}
 		return result, true
 	case string:
 		result, err := strconv.ParseFloat(v, 64)
 		if err != nil {
-			logger.Warn("Could not parse string:", err)
+			logger.Warn("Could not parse string", "error", err)
 			return math.NaN(), false
 		}
 		return result, true
