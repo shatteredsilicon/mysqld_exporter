@@ -4,10 +4,11 @@ import (
 	"context"
 	"testing"
 
+	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/prometheus/client_golang/prometheus"
+	dto "github.com/prometheus/client_model/go"
 	"github.com/prometheus/common/promslog"
 	"github.com/smartystreets/goconvey/convey"
-	"gopkg.in/DATA-DOG/go-sqlmock.v1"
 )
 
 func TestScrapeIndexStat(t *testing.T) {
@@ -36,14 +37,14 @@ func TestScrapeIndexStat(t *testing.T) {
 	}()
 
 	expected := []MetricResult{
-		{labels: labelMap{"schema": "mysql", "table": "db", "index": "db_index"}, value: 238},
-		{labels: labelMap{"schema": "mysql", "table": "proxies_priv", "index": "proxies_priv_index"}, value: 99},
-		{labels: labelMap{"schema": "mysql", "table": "user", "index": "user_index"}, value: 1064},
+		{labels: labelMap{"schema": "mysql", "table": "db", "index": "db_index"}, value: 238, metricType: dto.MetricType_GAUGE},
+		{labels: labelMap{"schema": "mysql", "table": "proxies_priv", "index": "proxies_priv_index"}, value: 99, metricType: dto.MetricType_GAUGE},
+		{labels: labelMap{"schema": "mysql", "table": "user", "index": "user_index"}, value: 1064, metricType: dto.MetricType_GAUGE},
 	}
 	convey.Convey("Metrics comparison", t, func(c convey.C) {
 		for _, expect := range expected {
 			got := readMetric(<-ch)
-			c.So(expect, convey.ShouldResemble, got)
+			c.So(got, convey.ShouldResemble, expect)
 		}
 	})
 
