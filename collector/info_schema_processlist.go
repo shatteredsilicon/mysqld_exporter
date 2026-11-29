@@ -39,7 +39,7 @@ const infoSchemaProcesslistQuery = `
 		  FROM information_schema.processlist
 		  WHERE ID != connection_id()
 		    AND TIME >= %d
-		  GROUP BY user, host, command, state
+		  GROUP BY 1, 2, 3, 4
 	`
 
 const infoSchemaProcesslistColumnsQuery = `
